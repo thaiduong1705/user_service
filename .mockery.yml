@@ -1,0 +1,49 @@
+# Mocks for the internal layers. Shared mocks live in github.com/thaiduong1705/common_pkgs.
+# Generate with: make mocks
+template: testify
+packages:
+  user_service/internal/service/user:
+    config:
+      dir: internal/service/mocks
+      pkgname: svc_mocks
+    interfaces:
+      Service:
+        config:
+          structname: UserService
+          filename: user.go
+  user_service/internal/service/healthcheck:
+    config:
+      dir: internal/service/mocks
+      pkgname: svc_mocks
+    interfaces:
+      Service:
+        config:
+          structname: HealthCheck
+          filename: healthcheck.go
+  user_service/internal/repository/user:
+    config:
+      dir: internal/repository/mocks
+      pkgname: repo_mocks
+    interfaces:
+      Repository:
+        config:
+          structname: UserRepository
+          filename: user.go
+  user_service/internal/repository/healthcheck:
+    config:
+      dir: internal/repository/mocks
+      pkgname: repo_mocks
+    interfaces:
+      Repository:
+        config:
+          structname: HealthcheckRepository
+          filename: healthcheck.go
+  user_service/internal/repository/ratelimit:
+    config:
+      dir: internal/repository/mocks
+      pkgname: repo_mocks
+    interfaces:
+      Repository:
+        config:
+          structname: RateLimitRepository
+          filename: ratelimit.go
