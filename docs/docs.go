@@ -29,7 +29,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Service is healthy",
                         "schema": {
-                            "$ref": "#/definitions/healthcheck.CheckResponse"
+                            "$ref": "#/definitions/internal_handler_healthcheck.CheckResponse"
                         }
                     },
                     "500": {
@@ -60,7 +60,7 @@ const docTemplate = `{
                     "200": {
                         "description": "My info",
                         "schema": {
-                            "$ref": "#/definitions/user.MyInfoResponse"
+                            "$ref": "#/definitions/internal_handler_user.MyInfoResponse"
                         }
                     },
                     "401": {
@@ -101,7 +101,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.UpdateMyInfoRequest"
+                            "$ref": "#/definitions/internal_handler_user.UpdateMyInfoRequest"
                         }
                     }
                 ],
@@ -165,7 +165,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.LoginRequest"
+                            "$ref": "#/definitions/internal_handler_user.LoginRequest"
                         }
                     }
                 ],
@@ -173,7 +173,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Access token",
                         "schema": {
-                            "$ref": "#/definitions/user.LoginResponse"
+                            "$ref": "#/definitions/internal_handler_user.LoginResponse"
                         }
                     },
                     "400": {
@@ -214,7 +214,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.RegisterRequest"
+                            "$ref": "#/definitions/internal_handler_user.RegisterRequest"
                         }
                     }
                 ],
@@ -222,7 +222,7 @@ const docTemplate = `{
                     "201": {
                         "description": "Generated user",
                         "schema": {
-                            "$ref": "#/definitions/user.RegisterResponse"
+                            "$ref": "#/definitions/internal_handler_user.RegisterResponse"
                         }
                     },
                     "400": {
@@ -248,7 +248,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "healthcheck.CheckResponse": {
+        "internal_handler_healthcheck.CheckResponse": {
             "type": "object",
             "properties": {
                 "instance_id": {
@@ -262,26 +262,7 @@ const docTemplate = `{
                 }
             }
         },
-        "response.ErrorResponse": {
-            "type": "object",
-            "properties": {
-                "detail": {
-                    "type": "string"
-                },
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.Message": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "user.LoginRequest": {
+        "internal_handler_user.LoginRequest": {
             "type": "object",
             "required": [
                 "password",
@@ -296,7 +277,7 @@ const docTemplate = `{
                 }
             }
         },
-        "user.LoginResponse": {
+        "internal_handler_user.LoginResponse": {
             "type": "object",
             "properties": {
                 "data": {
@@ -307,18 +288,18 @@ const docTemplate = `{
                 }
             }
         },
-        "user.MyInfoResponse": {
+        "internal_handler_user.MyInfoResponse": {
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/user.RegisterData"
+                    "$ref": "#/definitions/internal_handler_user.RegisterData"
                 },
                 "message": {
                     "type": "string"
                 }
             }
         },
-        "user.RegisterData": {
+        "internal_handler_user.RegisterData": {
             "type": "object",
             "properties": {
                 "created_at": {
@@ -341,7 +322,7 @@ const docTemplate = `{
                 }
             }
         },
-        "user.RegisterRequest": {
+        "internal_handler_user.RegisterRequest": {
             "type": "object",
             "required": [
                 "display_name",
@@ -364,18 +345,18 @@ const docTemplate = `{
                 }
             }
         },
-        "user.RegisterResponse": {
+        "internal_handler_user.RegisterResponse": {
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/user.RegisterData"
+                    "$ref": "#/definitions/internal_handler_user.RegisterData"
                 },
                 "message": {
                     "type": "string"
                 }
             }
         },
-        "user.UpdateMyInfoRequest": {
+        "internal_handler_user.UpdateMyInfoRequest": {
             "type": "object",
             "required": [
                 "email"
@@ -385,6 +366,25 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "detail": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Message": {
+            "type": "object",
+            "properties": {
+                "message": {
                     "type": "string"
                 }
             }

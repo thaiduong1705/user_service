@@ -1,7 +1,7 @@
 package healthcheck
 
 import (
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	"net/http"
 
 	"github.com/gin-gonic/gin"

@@ -1,8 +1,10 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	svc_mocks "user_service/internal/service/mocks"
 	utils_mocks "github.com/thaiduong1705/common_pkgs/utils/mocks"
 	"bytes"
@@ -103,7 +105,7 @@ func TestHandler_UpdateMyInfo(t *testing.T) {
 			setupMockSvc: func(t *testing.T, ctx context.Context) *svc_mocks.UserService {
 				mockSvc := svc_mocks.NewUserService(t)
 				mockSvc.On("UpdateMyInfo", ctx, &domain.User{ID: userID, Email: "new@gmail.com", DisplayName: "new name"}).
-					Return(domain.ErrNotFound)
+					Return(dbutil.ErrNotFound)
 				return mockSvc
 			},
 			expectedCode: http.StatusNotFound,
@@ -116,7 +118,7 @@ func TestHandler_UpdateMyInfo(t *testing.T) {
 			setupMockSvc: func(t *testing.T, ctx context.Context) *svc_mocks.UserService {
 				mockSvc := svc_mocks.NewUserService(t)
 				mockSvc.On("UpdateMyInfo", ctx, &domain.User{ID: userID, Email: "taken@gmail.com"}).
-					Return(&domain.DuplicateError{Field: "email"})
+					Return(&dbutil.DuplicateError{Field: "email"})
 				return mockSvc
 			},
 			expectedCode: http.StatusConflict,
@@ -129,7 +131,7 @@ func TestHandler_UpdateMyInfo(t *testing.T) {
 			setupMockSvc: func(t *testing.T, ctx context.Context) *svc_mocks.UserService {
 				mockSvc := svc_mocks.NewUserService(t)
 				mockSvc.On("UpdateMyInfo", ctx, &domain.User{ID: userID, Email: "taken@gmail.com"}).
-					Return(domain.ErrAlreadyExists)
+					Return(dbutil.ErrAlreadyExists)
 				return mockSvc
 			},
 			expectedCode: http.StatusConflict,
@@ -157,7 +159,7 @@ func TestHandler_UpdateMyInfo(t *testing.T) {
 			ginCtx, _ := gin.CreateTestContext(rec)
 			ginCtx.Request = httptest.NewRequest(http.MethodPut, "/v1/info", bytes.NewReader([]byte(tc.body)))
 			if tc.userID != "" {
-				ginCtx.Set(domain.UserIDKey, tc.userID)
+				ginCtx.Set(jwt.UserIDKey, tc.userID)
 			}
 
 			mockSvc := tc.setupMockSvc(t, ginCtx)

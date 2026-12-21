@@ -1,6 +1,6 @@
 package healthcheck
 
-import "user_service/internal/handler/response"
+import "github.com/thaiduong1705/common_pkgs/response"
 
 // CheckResponse is the body returned when the service is healthy.
 type CheckResponse struct {

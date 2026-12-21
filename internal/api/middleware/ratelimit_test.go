@@ -1,8 +1,8 @@
 package middleware
 
 import (
-	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/response"
 	repo_mocks "user_service/internal/repository/mocks"
 	"encoding/json"
 	"errors"
@@ -96,7 +96,7 @@ func TestRateLimit_CheckRateLimit(t *testing.T) {
 			router := gin.New()
 			router.Use(func(c *gin.Context) {
 				if tc.userID != "" {
-					c.Set(domain.UserIDKey, tc.userID)
+					c.Set(jwt.UserIDKey, tc.userID)
 				}
 			})
 			router.Use(NewRateLimit(repo).CheckRateLimit())

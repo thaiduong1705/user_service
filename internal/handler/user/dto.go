@@ -1,7 +1,7 @@
 package user
 
 import (
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 )
 
 // RegisterRequest is the request body for registering a user.

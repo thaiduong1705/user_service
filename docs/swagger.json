@@ -22,7 +22,7 @@
                     "200": {
                         "description": "Service is healthy",
                         "schema": {
-                            "$ref": "#/definitions/healthcheck.CheckResponse"
+                            "$ref": "#/definitions/internal_handler_healthcheck.CheckResponse"
                         }
                     },
                     "500": {
@@ -53,7 +53,7 @@
                     "200": {
                         "description": "My info",
                         "schema": {
-                            "$ref": "#/definitions/user.MyInfoResponse"
+                            "$ref": "#/definitions/internal_handler_user.MyInfoResponse"
                         }
                     },
                     "401": {
@@ -94,7 +94,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.UpdateMyInfoRequest"
+                            "$ref": "#/definitions/internal_handler_user.UpdateMyInfoRequest"
                         }
                     }
                 ],
@@ -158,7 +158,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.LoginRequest"
+                            "$ref": "#/definitions/internal_handler_user.LoginRequest"
                         }
                     }
                 ],
@@ -166,7 +166,7 @@
                     "200": {
                         "description": "Access token",
                         "schema": {
-                            "$ref": "#/definitions/user.LoginResponse"
+                            "$ref": "#/definitions/internal_handler_user.LoginResponse"
                         }
                     },
                     "400": {
@@ -207,7 +207,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/user.RegisterRequest"
+                            "$ref": "#/definitions/internal_handler_user.RegisterRequest"
                         }
                     }
                 ],
@@ -215,7 +215,7 @@
                     "201": {
                         "description": "Generated user",
                         "schema": {
-                            "$ref": "#/definitions/user.RegisterResponse"
+                            "$ref": "#/definitions/internal_handler_user.RegisterResponse"
                         }
                     },
                     "400": {
@@ -241,7 +241,7 @@
         }
     },
     "definitions": {
-        "healthcheck.CheckResponse": {
+        "internal_handler_healthcheck.CheckResponse": {
             "type": "object",
             "properties": {
                 "instance_id": {
@@ -255,26 +255,7 @@
                 }
             }
         },
-        "response.ErrorResponse": {
-            "type": "object",
-            "properties": {
-                "detail": {
-                    "type": "string"
-                },
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.Message": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "user.LoginRequest": {
+        "internal_handler_user.LoginRequest": {
             "type": "object",
             "required": [
                 "password",
@@ -289,7 +270,7 @@
                 }
             }
         },
-        "user.LoginResponse": {
+        "internal_handler_user.LoginResponse": {
             "type": "object",
             "properties": {
                 "data": {
@@ -300,18 +281,18 @@
                 }
             }
         },
-        "user.MyInfoResponse": {
+        "internal_handler_user.MyInfoResponse": {
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/user.RegisterData"
+                    "$ref": "#/definitions/internal_handler_user.RegisterData"
                 },
                 "message": {
                     "type": "string"
                 }
             }
         },
-        "user.RegisterData": {
+        "internal_handler_user.RegisterData": {
             "type": "object",
             "properties": {
                 "created_at": {
@@ -334,7 +315,7 @@
                 }
             }
         },
-        "user.RegisterRequest": {
+        "internal_handler_user.RegisterRequest": {
             "type": "object",
             "required": [
                 "display_name",
@@ -357,18 +338,18 @@
                 }
             }
         },
-        "user.RegisterResponse": {
+        "internal_handler_user.RegisterResponse": {
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/user.RegisterData"
+                    "$ref": "#/definitions/internal_handler_user.RegisterData"
                 },
                 "message": {
                     "type": "string"
                 }
             }
         },
-        "user.UpdateMyInfoRequest": {
+        "internal_handler_user.UpdateMyInfoRequest": {
             "type": "object",
             "required": [
                 "email"
@@ -378,6 +359,25 @@
                     "type": "string"
                 },
                 "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "detail": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "response.Message": {
+            "type": "object",
+            "properties": {
+                "message": {
                     "type": "string"
                 }
             }

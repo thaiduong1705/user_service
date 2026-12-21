@@ -1,6 +1,7 @@
 package user
 
 import (
+	commonjwt "github.com/thaiduong1705/common_pkgs/jwt"
 	"user_service/internal/domain"
 	"context"
 	"fmt"
@@ -22,7 +23,7 @@ func (s *service) Login(ctx context.Context, username, password string) (string,
 	token, err := s.jwtGen.Generate(jwt.MapClaims{
 		"sub": user.ID,
 		"iat": now.Unix(),
-		"exp": now.Add(domain.AccessTokenExpiration).Unix(),
+		"exp": now.Add(commonjwt.AccessTokenExpiration).Unix(),
 	})
 	if err != nil {
 		return "", fmt.Errorf("failed to generate token: %w", err)

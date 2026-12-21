@@ -1,6 +1,7 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
 	repo_mocks "user_service/internal/repository/mocks"
 	jwt_mocks "github.com/thaiduong1705/common_pkgs/jwt/mocks"
@@ -38,10 +39,10 @@ func TestService_GetMyInfo(t *testing.T) {
 			id:   "1",
 			setupRepoMock: func(t *testing.T, ctx context.Context) *repo_mocks.UserRepository {
 				mockRepo := repo_mocks.NewUserRepository(t)
-				mockRepo.On("GetUserById", ctx, "1").Return(nil, domain.ErrNotFound)
+				mockRepo.On("GetUserById", ctx, "1").Return(nil, dbutil.ErrNotFound)
 				return mockRepo
 			},
-			expectedErr: domain.ErrNotFound,
+			expectedErr: dbutil.ErrNotFound,
 		},
 		{
 			name: "get user got error",

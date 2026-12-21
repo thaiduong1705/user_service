@@ -3,7 +3,7 @@ package integration_tests
 import (
 	"user_service/internal/api"
 	"user_service/internal/handler/healthcheck"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	jwt_mocks "github.com/thaiduong1705/common_pkgs/jwt/mocks"
 	redisPkg "github.com/thaiduong1705/common_pkgs/redis"
 	"github.com/thaiduong1705/common_pkgs/sqldb"

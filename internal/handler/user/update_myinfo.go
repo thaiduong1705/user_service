@@ -1,8 +1,10 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	"errors"
 	"net/http"
 
@@ -27,7 +29,7 @@ import (
 // @Failure      500      {object}  response.ErrorResponse  "Internal server error"
 // @Router       /v1/self/info [put]
 func (h *handler) UpdateMyInfo(c *gin.Context) {
-	userId := c.GetString(domain.UserIDKey)
+	userId := c.GetString(jwt.UserIDKey)
 	if userId == "" {
 		c.JSON(http.StatusUnauthorized, response.NewErrorResponse("Unauthorized", ""))
 		return
@@ -44,15 +46,15 @@ func (h *handler) UpdateMyInfo(c *gin.Context) {
 		Email:       req.Email,
 	}); err != nil {
 		switch {
-		case errors.Is(err, domain.ErrNotFound):
+		case errors.Is(err, dbutil.ErrNotFound):
 			c.JSON(http.StatusNotFound, response.NewErrorResponse("My info not found", ""))
-		case errors.Is(err, domain.ErrAlreadyExists):
+		case errors.Is(err, dbutil.ErrAlreadyExists):
 			detail := ""
-			if dupErr, ok := errors.AsType[*domain.DuplicateError](err); ok {
+			if dupErr, ok := errors.AsType[*dbutil.DuplicateError](err); ok {
 				detail = dupErr.Error()
 			}
 			c.JSON(http.StatusConflict, response.NewErrorResponse("User already exists", detail))
-		case errors.Is(err, domain.ErrInvalidInput):
+		case errors.Is(err, dbutil.ErrInvalidInput):
 			log.Error().Err(err).Msg("update my info failed")
 			c.JSON(http.StatusBadRequest, response.NewErrorResponse("Invalid request", "invalid user data"))
 		default:

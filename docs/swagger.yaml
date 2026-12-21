@@ -1,6 +1,6 @@
 basePath: /
 definitions:
-  healthcheck.CheckResponse:
+  internal_handler_healthcheck.CheckResponse:
     properties:
       instance_id:
         type: string
@@ -9,19 +9,7 @@ definitions:
       service_name:
         type: string
     type: object
-  response.ErrorResponse:
-    properties:
-      detail:
-        type: string
-      message:
-        type: string
-    type: object
-  response.Message:
-    properties:
-      message:
-        type: string
-    type: object
-  user.LoginRequest:
+  internal_handler_user.LoginRequest:
     properties:
       password:
         type: string
@@ -31,21 +19,21 @@ definitions:
     - password
     - username
     type: object
-  user.LoginResponse:
+  internal_handler_user.LoginResponse:
     properties:
       data:
         type: string
       message:
         type: string
     type: object
-  user.MyInfoResponse:
+  internal_handler_user.MyInfoResponse:
     properties:
       data:
-        $ref: '#/definitions/user.RegisterData'
+        $ref: '#/definitions/internal_handler_user.RegisterData'
       message:
         type: string
     type: object
-  user.RegisterData:
+  internal_handler_user.RegisterData:
     properties:
       created_at:
         type: string
@@ -60,7 +48,7 @@ definitions:
       username:
         type: string
     type: object
-  user.RegisterRequest:
+  internal_handler_user.RegisterRequest:
     properties:
       display_name:
         type: string
@@ -76,14 +64,14 @@ definitions:
     - password
     - username
     type: object
-  user.RegisterResponse:
+  internal_handler_user.RegisterResponse:
     properties:
       data:
-        $ref: '#/definitions/user.RegisterData'
+        $ref: '#/definitions/internal_handler_user.RegisterData'
       message:
         type: string
     type: object
-  user.UpdateMyInfoRequest:
+  internal_handler_user.UpdateMyInfoRequest:
     properties:
       display_name:
         type: string
@@ -91,6 +79,18 @@ definitions:
         type: string
     required:
     - email
+    type: object
+  response.ErrorResponse:
+    properties:
+      detail:
+        type: string
+      message:
+        type: string
+    type: object
+  response.Message:
+    properties:
+      message:
+        type: string
     type: object
 info:
   contact: {}
@@ -107,7 +107,7 @@ paths:
         "200":
           description: Service is healthy
           schema:
-            $ref: '#/definitions/healthcheck.CheckResponse'
+            $ref: '#/definitions/internal_handler_healthcheck.CheckResponse'
         "500":
           description: Service is unhealthy
           schema:
@@ -124,7 +124,7 @@ paths:
         "200":
           description: My info
           schema:
-            $ref: '#/definitions/user.MyInfoResponse'
+            $ref: '#/definitions/internal_handler_user.MyInfoResponse'
         "401":
           description: Unauthorized
           schema:
@@ -150,7 +150,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/user.UpdateMyInfoRequest'
+          $ref: '#/definitions/internal_handler_user.UpdateMyInfoRequest'
       produces:
       - application/json
       responses:
@@ -194,14 +194,14 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/user.LoginRequest'
+          $ref: '#/definitions/internal_handler_user.LoginRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Access token
           schema:
-            $ref: '#/definitions/user.LoginResponse'
+            $ref: '#/definitions/internal_handler_user.LoginResponse'
         "400":
           description: Invalid request
           schema:
@@ -226,14 +226,14 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/user.RegisterRequest'
+          $ref: '#/definitions/internal_handler_user.RegisterRequest'
       produces:
       - application/json
       responses:
         "201":
           description: Generated user
           schema:
-            $ref: '#/definitions/user.RegisterResponse'
+            $ref: '#/definitions/internal_handler_user.RegisterResponse'
         "400":
           description: Invalid request
           schema:

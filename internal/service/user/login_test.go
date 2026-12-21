@@ -1,6 +1,8 @@
 package user
 
 import (
+	commonjwt "github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
 	repo_mocks "user_service/internal/repository/mocks"
 	jwt_mocks "github.com/thaiduong1705/common_pkgs/jwt/mocks"
@@ -29,7 +31,7 @@ func TestService_Login(t *testing.T) {
 	validClaims := func(claims jwt.MapClaims) bool {
 		iat, iatOk := claims["iat"].(int64)
 		exp, expOk := claims["exp"].(int64)
-		return claims["sub"] == foundUser.ID && iatOk && expOk && exp-iat == int64(domain.AccessTokenExpiration.Seconds())
+		return claims["sub"] == foundUser.ID && iatOk && expOk && exp-iat == int64(commonjwt.AccessTokenExpiration.Seconds())
 	}
 
 	// setupFoundUser returns a repository that finds foundUser.
@@ -72,7 +74,7 @@ func TestService_Login(t *testing.T) {
 			password: "password",
 			setupMockRepo: func(t *testing.T, ctx context.Context) *repo_mocks.UserRepository {
 				mockRepo := repo_mocks.NewUserRepository(t)
-				mockRepo.On("GetUserByUsername", ctx, "username").Return(nil, domain.ErrNotFound)
+				mockRepo.On("GetUserByUsername", ctx, "username").Return(nil, dbutil.ErrNotFound)
 				return mockRepo
 			},
 			setupPassMock: func(t *testing.T, ctx context.Context) *utils_mocks.PasswordUtil {
@@ -81,7 +83,7 @@ func TestService_Login(t *testing.T) {
 			setupJwtMock: func(t *testing.T) *jwt_mocks.Generator {
 				return jwt_mocks.NewGenerator(t)
 			},
-			expectedErr: domain.ErrNotFound,
+			expectedErr: dbutil.ErrNotFound,
 		},
 		{
 			name:     "find user got error",

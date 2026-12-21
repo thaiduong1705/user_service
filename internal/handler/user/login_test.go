@@ -1,8 +1,9 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	svc_mocks "user_service/internal/service/mocks"
 	utils_mocks "github.com/thaiduong1705/common_pkgs/utils/mocks"
 	"bytes"
@@ -84,7 +85,7 @@ func TestHandler_Login(t *testing.T) {
 				mockSvc := svc_mocks.NewUserService(t)
 				// service wraps the repo error, handler must still match it with errors.Is
 				mockSvc.On("Login", ctx, "username", "password").
-					Return("", fmt.Errorf("failed to find user by username: %w", domain.ErrNotFound))
+					Return("", fmt.Errorf("failed to find user by username: %w", dbutil.ErrNotFound))
 				return mockSvc
 			},
 			expectedCode: http.StatusUnauthorized,

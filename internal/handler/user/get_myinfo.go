@@ -1,8 +1,9 @@
 package user
 
 import (
-	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/dbutil"
+	"github.com/thaiduong1705/common_pkgs/response"
 	"errors"
 	"net/http"
 
@@ -22,7 +23,7 @@ import (
 // @Failure      500  {object}  response.ErrorResponse  "Internal server error"
 // @Router       /v1/self/info [get]
 func (h *handler) GetMyInfo(c *gin.Context) {
-	userId := c.GetString(domain.UserIDKey)
+	userId := c.GetString(jwt.UserIDKey)
 	if userId == "" {
 		c.JSON(http.StatusUnauthorized, response.NewErrorResponse("Unauthorized", ""))
 		return
@@ -31,7 +32,7 @@ func (h *handler) GetMyInfo(c *gin.Context) {
 	user, err := h.svc.GetMyInfo(c, userId)
 	if err != nil {
 		switch {
-		case errors.Is(err, domain.ErrNotFound):
+		case errors.Is(err, dbutil.ErrNotFound):
 			c.JSON(http.StatusUnauthorized, response.NewErrorResponse("Unauthorized", ""))
 			return
 		default:

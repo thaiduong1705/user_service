@@ -1,8 +1,9 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	"errors"
 	"net/http"
 
@@ -32,7 +33,7 @@ func (h *handler) Login(c *gin.Context) {
 	}
 	token, err := h.svc.Login(c, loginRequest.Username, loginRequest.Password)
 	if err != nil {
-		if errors.Is(err, domain.ErrNotFound) || errors.Is(err, domain.ErrWrongPassword) {
+		if errors.Is(err, dbutil.ErrNotFound) || errors.Is(err, domain.ErrWrongPassword) {
 			c.JSON(http.StatusUnauthorized, response.NewErrorResponse("Invalid username or password", ""))
 			return
 		}

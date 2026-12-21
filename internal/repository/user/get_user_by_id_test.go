@@ -1,6 +1,7 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
 	"github.com/thaiduong1705/common_pkgs/sqldb"
 	"errors"
@@ -50,7 +51,7 @@ func TestRepository_GetUserById(t *testing.T) {
 				})
 				return mockDb
 			},
-			expectedErr: domain.ErrNotFound,
+			expectedErr: dbutil.ErrNotFound,
 		},
 		{
 			name: "database error",

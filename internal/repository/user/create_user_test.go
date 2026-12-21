@@ -1,6 +1,7 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
 	"github.com/thaiduong1705/common_pkgs/sqldb"
 	"errors"
@@ -78,7 +79,7 @@ func TestUserRepository_CreateUser(t *testing.T) {
 				Password: "testpassword",
 				Email:    "a2@gmail.com",
 			},
-			expectedErr: domain.ErrAlreadyExists,
+			expectedErr: dbutil.ErrAlreadyExists,
 		},
 		{
 			name: "email already exists",
@@ -99,7 +100,7 @@ func TestUserRepository_CreateUser(t *testing.T) {
 				Password: "testpassword",
 				Email:    "test@gmail.com",
 			},
-			expectedErr: domain.ErrAlreadyExists,
+			expectedErr: dbutil.ErrAlreadyExists,
 		},
 	}
 

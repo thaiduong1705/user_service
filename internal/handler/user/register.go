@@ -1,8 +1,9 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	"errors"
 	"net/http"
 
@@ -45,13 +46,13 @@ func (h *handler) Register(c *gin.Context) {
 
 	if err != nil {
 		switch {
-		case errors.Is(err, domain.ErrAlreadyExists):
+		case errors.Is(err, dbutil.ErrAlreadyExists):
 			detail := ""
-			if dupErr, ok := errors.AsType[*domain.DuplicateError](err); ok {
+			if dupErr, ok := errors.AsType[*dbutil.DuplicateError](err); ok {
 				detail = dupErr.Error()
 			}
 			c.JSON(http.StatusConflict, response.NewErrorResponse("User already exists", detail))
-		case errors.Is(err, domain.ErrInvalidInput):
+		case errors.Is(err, dbutil.ErrInvalidInput):
 			c.JSON(http.StatusBadRequest, response.NewErrorResponse("Invalid request", "invalid user data"))
 		default:
 			log.Error().Err(err).Msg("create user failed")

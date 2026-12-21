@@ -1,8 +1,9 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	svc_mocks "user_service/internal/service/mocks"
 	utils_mocks "github.com/thaiduong1705/common_pkgs/utils/mocks"
 	"bytes"
@@ -119,7 +120,7 @@ func TestUserHandler_Register(t *testing.T) {
 					Password:    "test_password123",
 					Username:    "test_username",
 				}
-				mockSvc.On("Register", ctx, user).Return(nil, &domain.DuplicateError{Field: "username"})
+				mockSvc.On("Register", ctx, user).Return(nil, &dbutil.DuplicateError{Field: "username"})
 				return mockSvc
 			},
 			setupPassUtil: func(t *testing.T) *utils_mocks.PasswordUtil {
@@ -146,7 +147,7 @@ func TestUserHandler_Register(t *testing.T) {
 					Password:    "test_password123",
 					Username:    "test_username",
 				}
-				mockSvc.On("Register", ctx, user).Return(nil, domain.ErrInvalidInput)
+				mockSvc.On("Register", ctx, user).Return(nil, dbutil.ErrInvalidInput)
 				return mockSvc
 			},
 			setupPassUtil: func(t *testing.T) *utils_mocks.PasswordUtil {

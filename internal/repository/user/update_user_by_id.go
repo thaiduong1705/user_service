@@ -2,7 +2,7 @@ package user
 
 import (
 	"user_service/internal/domain"
-	"user_service/internal/repository/dbutil"
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"context"
 
 	"gorm.io/gorm"

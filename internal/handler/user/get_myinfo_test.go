@@ -1,8 +1,10 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	svc_mocks "user_service/internal/service/mocks"
 	utils_mocks "github.com/thaiduong1705/common_pkgs/utils/mocks"
 	"context"
@@ -71,7 +73,7 @@ func TestHandler_GetMyInfo(t *testing.T) {
 			userID: userID,
 			setupMockSvc: func(t *testing.T, ctx context.Context) *svc_mocks.UserService {
 				mockSvc := svc_mocks.NewUserService(t)
-				mockSvc.On("GetMyInfo", ctx, userID).Return(nil, domain.ErrNotFound)
+				mockSvc.On("GetMyInfo", ctx, userID).Return(nil, dbutil.ErrNotFound)
 				return mockSvc
 			},
 			expectedCode: http.StatusUnauthorized,
@@ -97,7 +99,7 @@ func TestHandler_GetMyInfo(t *testing.T) {
 			ginCtx, _ := gin.CreateTestContext(rec)
 			ginCtx.Request = httptest.NewRequest(http.MethodGet, "/v1/info", nil)
 			if tc.userID != "" {
-				ginCtx.Set(domain.UserIDKey, tc.userID)
+				ginCtx.Set(jwt.UserIDKey, tc.userID)
 			}
 
 			mockSvc := tc.setupMockSvc(t, ginCtx)

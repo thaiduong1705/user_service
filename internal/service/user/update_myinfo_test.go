@@ -1,6 +1,7 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
 	repo_mocks "user_service/internal/repository/mocks"
 	jwt_mocks "github.com/thaiduong1705/common_pkgs/jwt/mocks"
@@ -43,13 +44,13 @@ func TestService_UpdateMyInfo(t *testing.T) {
 		},
 		{
 			name:          "user not found",
-			setupRepoMock: setupRepo(domain.ErrNotFound),
-			expectedErr:   domain.ErrNotFound,
+			setupRepoMock: setupRepo(dbutil.ErrNotFound),
+			expectedErr:   dbutil.ErrNotFound,
 		},
 		{
 			name:          "duplicated field",
-			setupRepoMock: setupRepo(&domain.DuplicateError{Field: "Email"}),
-			expectedErr:   domain.ErrAlreadyExists,
+			setupRepoMock: setupRepo(&dbutil.DuplicateError{Field: "Email"}),
+			expectedErr:   dbutil.ErrAlreadyExists,
 		},
 		{
 			name:          "update user got error",

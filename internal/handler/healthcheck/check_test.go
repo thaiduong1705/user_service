@@ -1,7 +1,7 @@
 package healthcheck
 
 import (
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/response"
 	healthcheck_svc_mocks "user_service/internal/service/mocks"
 	"encoding/json"
 	"errors"

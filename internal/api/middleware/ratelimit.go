@@ -1,8 +1,8 @@
 package middleware
 
 import (
-	"user_service/internal/domain"
-	"user_service/internal/handler/response"
+	"github.com/thaiduong1705/common_pkgs/jwt"
+	"github.com/thaiduong1705/common_pkgs/response"
 	"user_service/internal/repository/ratelimit"
 	"fmt"
 	"net/http"
@@ -33,7 +33,7 @@ func NewRateLimit(rateLimitRepo ratelimit.Repository) RateLimitInterface {
 
 func (r *rt) CheckRateLimit() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		userId := c.GetString(domain.UserIDKey)
+		userId := c.GetString(jwt.UserIDKey)
 		if userId == "" {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, response.NewErrorResponse("Unauthorized", ""))
 			return

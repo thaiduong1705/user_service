@@ -1,6 +1,7 @@
 package user
 
 import (
+	"github.com/thaiduong1705/common_pkgs/dbutil"
 	"user_service/internal/domain"
 	"github.com/thaiduong1705/common_pkgs/sqldb"
 	"errors"
@@ -97,7 +98,7 @@ func TestRepository_UpdateUserById(t *testing.T) {
 				DisplayName: "New Name",
 			},
 			setupMockDb: setupUsers,
-			expectedErr: domain.ErrNotFound,
+			expectedErr: dbutil.ErrNotFound,
 		},
 		{
 			name: "email already exists",
@@ -106,7 +107,7 @@ func TestRepository_UpdateUserById(t *testing.T) {
 				Email: "other@gmail.com",
 			},
 			setupMockDb: setupUsers,
-			expectedErr: domain.ErrAlreadyExists,
+			expectedErr: dbutil.ErrAlreadyExists,
 		},
 		{
 			name: "database error",
