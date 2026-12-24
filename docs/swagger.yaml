@@ -1,0 +1,258 @@
+basePath: /
+definitions:
+  internal_handler_healthcheck.CheckResponse:
+    properties:
+      instance_id:
+        type: string
+      message:
+        type: string
+      service_name:
+        type: string
+    type: object
+  internal_handler_user.LoginRequest:
+    properties:
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  internal_handler_user.LoginResponse:
+    properties:
+      data:
+        type: string
+      message:
+        type: string
+    type: object
+  internal_handler_user.MyInfoResponse:
+    properties:
+      data:
+        $ref: '#/definitions/internal_handler_user.RegisterData'
+      message:
+        type: string
+    type: object
+  internal_handler_user.RegisterData:
+    properties:
+      created_at:
+        type: string
+      display_name:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      updated_at:
+        type: string
+      username:
+        type: string
+    type: object
+  internal_handler_user.RegisterRequest:
+    properties:
+      display_name:
+        type: string
+      email:
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - display_name
+    - email
+    - password
+    - username
+    type: object
+  internal_handler_user.RegisterResponse:
+    properties:
+      data:
+        $ref: '#/definitions/internal_handler_user.RegisterData'
+      message:
+        type: string
+    type: object
+  internal_handler_user.UpdateMyInfoRequest:
+    properties:
+      display_name:
+        type: string
+      email:
+        type: string
+    required:
+    - email
+    type: object
+  response.ErrorResponse:
+    properties:
+      detail:
+        type: string
+      message:
+        type: string
+    type: object
+  response.Message:
+    properties:
+      message:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: API for user registration, login and profile
+  title: User Service API
+  version: "1.0"
+paths:
+  /health-check:
+    get:
+      description: Checks that the service and its dependencies are healthy.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Service is healthy
+          schema:
+            $ref: '#/definitions/internal_handler_healthcheck.CheckResponse'
+        "500":
+          description: Service is unhealthy
+          schema:
+            $ref: '#/definitions/response.Message'
+      summary: Health check
+      tags:
+      - health
+  /v1/self/info:
+    get:
+      description: Return the profile of the user identified by the access token.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: My info
+          schema:
+            $ref: '#/definitions/internal_handler_user.MyInfoResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get my info
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: 'Update the profile of the user identified by the access token.
+        Both fields are overwritten: email is required, an empty display_name clears
+        it.'
+      parameters:
+      - description: Update payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler_user.UpdateMyInfoRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: User updated
+          schema:
+            $ref: '#/definitions/response.Message'
+        "400":
+          description: Invalid request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "404":
+          description: My info not found
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: User already exists
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update my info
+      tags:
+      - users
+  /v1/users/login:
+    post:
+      consumes:
+      - application/json
+      description: Verify username and password, then return a JWT access token.
+      parameters:
+      - description: Login payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler_user.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Access token
+          schema:
+            $ref: '#/definitions/internal_handler_user.LoginResponse'
+        "400":
+          description: Invalid request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "401":
+          description: Invalid username or password
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Log in
+      tags:
+      - users
+  /v1/users/register:
+    post:
+      description: User registers.
+      parameters:
+      - description: Register payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handler_user.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Generated user
+          schema:
+            $ref: '#/definitions/internal_handler_user.RegisterResponse'
+        "400":
+          description: Invalid request
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "409":
+          description: User already exists
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/response.ErrorResponse'
+      summary: Register account
+      tags:
+      - users
+securityDefinitions:
+  BearerAuth:
+    description: Enter "Bearer <access token>", using the token returned by /v1/users/login.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
